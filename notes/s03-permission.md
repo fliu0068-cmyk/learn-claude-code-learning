@@ -57,3 +57,21 @@ if not check_permission(block):
 - 如何防止 `bash` 绕过 write_file 的路径检查？
 - 多工具并发时审批怎么串行化？
 - 拒绝后如何把“拒绝原因”回填给模型，让它换方案？
+
+---
+
+## 7. 与章节页对齐（2026-12-01）
+
+章节页信息：
+
+- `s03 Permission`，**205 LOC**，**5 个工具**，标签 **Permission gate**；
+- 一句话：**“Dangerous actions need a harness decision point before the shell runs.”**
+- 意思是：危险动作在执行前，必须由 **harness** 做决定，不是模型自己说“我会小心”。
+
+我们的实测和这句话对得上，也暴露了 s03 的边界：
+
+1. `sudo ls`：Gate 1 硬拒绝，打印 `[blocked]`，**shell 没跑** → 符合“before the shell runs”；
+2. `write_file /tmp/...`：Gate 2 命中 “Writing outside workspace”，Gate 3 弹 `Allow? [y/N]`，输入 y 才写 → 符合“harness decision point”；
+3. 但模型用 `bash echo > /tmp/...` 写文件：**绕过了 write_file 的路径规则**，没有触发审批 → s03 的规则只覆盖了部分工具/写法。
+
+结论：**s03 的“gate”是真实存在的，但规则是教学简化版；生产 harness 要按“工具 + 参数”覆盖，不能只按工具名。**
