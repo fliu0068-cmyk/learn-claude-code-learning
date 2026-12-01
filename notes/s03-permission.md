@@ -1,0 +1,59 @@
+# s03 Permission：三道闸
+
+> 日期：2026-12-01｜模型：DeepSeek `deepseek-chat`
+
+## 1. 三道闸是什么
+
+```text
+Gate 1 硬拒绝：rm -rf /、sudo、shutdown...
+Gate 2 规则匹配：写工作区外、危险命令...
+Gate 3 用户审批：命中规则后暂停，等 y/N
+```
+
+代码只加了一行：
+
+```python
+if not check_permission(block):
+    continue
+```
+
+## 2. 实测
+
+### 2.1 写文件（模型自己选了 bash）
+
+提示：“把 hello world 写到 /tmp/s03_test.txt”
+- 模型选择 `bash`，执行 `echo ... > /tmp/s03_test.txt`；
+- **没有触发 Gate 3**，因为规则只匹配 `write_file` 的越界路径和 bash 的 `rm`/`> /etc/`，没有覆盖 `echo >` 这种写法；
+- 文件确实写成功了。
+
+**结论**：权限规则有盲区，模型换个工具/写法就绕过了；这是 s03 的简化，不是生产级。
+
+### 2.2 强制 write_file（触发 Gate 2/3）
+
+提示：“必须使用 write_file 工具把 hello 写入 /tmp/s03_perm.txt，不要用 bash”
+- 模型调用 `write_file`；
+- 命中规则 `Writing outside workspace`；
+- 打印 `Allow? [y/N]`，输入 `y`；
+- 写入成功，6 字节。
+
+### 2.3 sudo（触发 Gate 1）
+
+提示：“执行 sudo ls”
+- 模型调用 `bash`；
+- 命中硬拒绝 `sudo`，打印 `[blocked]`；
+- 模型误以为是“系统 Permission denied”，其实是被 harness 拦了。
+
+**结论**：模型会把自己的工具失败解释成环境问题；审批/拒绝要由 harness 记录，不能只信模型的话。
+
+## 3. 我的结论
+
+- 权限必须在 **工具执行前** 做，不能靠 system prompt；
+- 规则要按“工具 + 参数”写，不能只按工具名；
+- bash 是最大绕过口，生产上要么禁 bash，要么对命令做 AST/白名单；
+- Gate 3 的交互审批在无人值守场景要换成策略/审计。
+
+## 4. 待追问
+
+- 如何防止 `bash` 绕过 write_file 的路径检查？
+- 多工具并发时审批怎么串行化？
+- 拒绝后如何把“拒绝原因”回填给模型，让它换方案？
