@@ -1,0 +1,37 @@
+s04: Hooks - extension logic on hooks, loop stays clean
+Enter a question, press Enter to send. Type q to quit.
+
+s04 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] read_file(['README.md'])
+[HOOK] Stop: session used 1 tool calls
+I've read the README. Here's what it covers:
+
+**Core thesis:** Agency comes from the trained model, not from prompt-plumbing code. An agent product = Model (driver) + Harness (vehicle). The harness is defined as Tools + Knowledge + Observation + Action Interfaces + Permissions.
+
+**Structure:** A 0-to-1 harness engineering course with 17 progressive chapters, each isolating one mechanism around a single constant agent loop:
+
+| Stage | Chapters |
+|---|---|
+| Act (core) | s01 Agent Loop, s02 Tool Use, s03 Permission, s04 Hooks |
+| Complex work | s05 TodoWrite, s06 Subagent, s08 Context Compact |
+| Memory | s09 Memory |
+| Long tasks | s10 Task System, s11 Background Tasks, s12 Cron Scheduler |
+| Collaboration | s13 Agent Teams (claims, worktrees, protocols) |
+| Extend/assemble | s07 Skill Loading, s14 MCP Plugin, s15 Integrated Harness |
+| Orchestrate/close | s16 Workflow Runtime, s17 Goal Loop |
+
+**Other details:**
+- Each chapter folder has `README.md` (English), `README.zh.md`, `README.ja.md`, `code.py`, and `images/`.
+- A legacy 12-lesson track lives in `docs/` and `agents/`; a mapping table links old numbers to new ones.
+- Quick start: `pip install -r requirements.txt`, set `ANTHROPIC_API_KEY` in `.env`, run `python s01_agent_loop/code.py`.
+- A `web/` Next.js course viewer runs via `npm run dev`; tests live in `tests/`.
+- Links to sister projects: Kode-CLI, Kode Agent SDK, and claw0 (always-on agents with heartbeat/cron/IM).
+
+Say the word if you'd like me to dig into a specific chapter's code or set up the environment.
+
+s04 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] write_file(['test.txt', ''])
+[HOOK] Stop: session used 2 tool calls
+Created an empty `test.txt` in the project root. Let me know if you want it to contain something.
+
+s04 >> 
