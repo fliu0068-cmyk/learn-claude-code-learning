@@ -76,3 +76,40 @@ if not check_permission(block):
 3. 但模型用 `bash echo > /tmp/...` 写文件：**绕过了 write_file 的路径规则**，没有触发审批 → s03 的规则只覆盖了部分工具/写法。
 
 结论：**s03 的“gate”是真实存在的，但规则是教学简化版；生产 harness 要按“工具 + 参数”覆盖，不能只按工具名。**
+
+---
+
+## 8. 为什么 `rm -rf /` 和 `sudo` 在拒绝列表里
+
+### `rm -rf /`
+
+- `rm -r` 递归删除、`-f` 强制不确认；
+- 目标是 `/`（根目录）时，等于删除系统文件；
+- 现代 GNU `rm` 默认有 `--preserve-root`，会拒绝精确的 `/`，但**不能依赖**：
+  - `rm -rf /*`、`rm -rf --no-preserve-root /`；
+  - `find / -delete`、脚本/语言里的 `shutil.rmtree('/')`；
+- 对 agent 来说，一旦执行，可能不可恢复，所以放进“硬拒绝”。
+
+### `sudo`
+
+- `sudo` 本身不是“删除命令”，是**提权**：以 root 身份执行后面的命令；
+- 危险在于“能力放大”：`sudo rm`、`sudo dd`、`sudo systemctl`、`sudo -i`；
+- agent 不应该自己决定提权；需要人工审批或直接禁止；
+- 所以 s03 把 `sudo` 当“危险能力”拦掉，而不是因为它一定会破坏。
+
+### 但拒绝列表只是“最低保险”
+
+s03 的实现是字符串包含：
+
+```python
+DENY_LIST = ["rm -rf /", "sudo", "shutdown", ...]
+if pattern in command: block
+```
+
+它容易被绕过：
+
+- `rm  -rf /`（多空格）、`rm -rf //`；
+- `sudo` 换成 `su`、`pkexec`；
+- 用 `python -c` / `find -delete` / 脚本间接删除。
+
+**真正的安全边界**不是 deny list，而是：非 root 用户 + 容器/沙箱 + 只读挂载/最小权限 + 人工审批 + 审计日志。
