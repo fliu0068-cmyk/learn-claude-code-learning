@@ -1,0 +1,53 @@
+s01: Agent Loop
+Enter a question, press Enter to send. Type q to quit.
+
+s01 >> $ cd /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code && printf 'print("Hello, World!")\n' > hello.py && python3 hello.py
+Hello, World!
+Created `hello.py` — it prints `Hello, World!`.
+
+s01 >> $ cd /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code && ls -la *.py 2>/dev/null; find . -name "*.py" -not -path "*/.git/*"
+-rw-r--r--@ 1 Admin  staff  23 Dec  1 14:03 hello.py
+./hello.py
+./s13_agent_teams/code.py
+./s17_goal_loop/code.py
+./s05_todo_write/example/hello.py
+./s05_todo_write/code.py
+./s14_mcp_plugin/code.py
+./
+Listing your project's Python files (excluding `.venv`, `.git`, and caches):
+
+**Root**
+- `hello.py`
+
+**Chapter scripts** (`sNN_*/code.py`)
+- `s01_agent_loop/code.py`
+- `s04_hooks/code.py`
+- `s05_todo_write/code.py` (plus `s05_todo_write/example/hello.py`)
+- `s06_subagent/code.py`
+- `s07_skill_loading/code.py`
+- `s08_context_compact/code.py`
+- `s09_memory/code.py`
+- `s10_task_system/code.py`
+- `s11_background_tasks/code.py`
+- `s12_cron_scheduler/code.py`
+- `s13_agent_teams/code.py`
+- `s14_mcp_plugin/code.py`
+- `s15_integrated_harness/code.py`
+- `s17_goal_loop/code.py`
+
+**Agents package** (`agents/`)
+- `__init__.py`, `s_full.py`, `s01_agent_loop.py`, `s02_tool_use.py`, `s03_todo_write.py`, `s04_subagent.py`, `s05_skill_loading.py`, `s06_context_compact.py`, `s07_task_system.py`, `s08_background_tasks.py`, `s09_agent_teams.py`, `s10_team_protocols.py`, `s11_autonomous_agents.py`, `s12_worktree_task_isolation.py`
+
+**Tests** (`tests/`)
+- `test_task_system.py`, `test_agents_smoke.py`, `test_s06_subagent.py`, `test_skill_loading.py`, `test_chapter_readmes.py`, `test_compaction_tool_pairs.py`, `test_s08_context_compact.py`, `test_cron_scheduler.py`, `test_repl_quit_commands.py`, `test_permission_command_words.py`, `test_workflow_goal_lessons.py`, `test_s_full_background.py`, `test_readline_prompts.py`, `test_subprocess_output_encoding.py`, `test_goal_loop.py`, `test_todo_write_string_input.py`, `test_agent_loop_boundaries.py`, `test_agent_teams_runtime.py`, `test_utf8_text_io.py`, `test_web_scenarios.py`, `test_background_tasks.py`
+
+That's 56 project files (the other hundreds of hits were third-party packages inside `.venv`).
+
+s01 >> $ cd /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code && git branch --show-current; echo "---"; git status -sb | head -5
+learning
+---
+## learning...origin/learning
+?? hello.py
+Current branch: **`learning`** (tracking `origin/learning`). `hello.py` is untracked.
+
+s01 >> 
