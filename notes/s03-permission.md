@@ -64,7 +64,8 @@ if not check_permission(block):
 
 章节页信息：
 
-- `s03 Permission`，**205 LOC**，**5 个工具**，标签 **Permission gate**；
+- `s03 Permission`，页面显示 **205 LOC**，**5 个工具**，标签 **Permission gate**；
+- 口径核对：本地 `wc -l s03_permission/code.py` = **271 行**；去掉空行和 `#` 注释后 = **205 行**，与页面一致。所以页面 LOC 是“非空非注释代码行”，不是文件总行数；
 - 一句话：**“Dangerous actions need a harness decision point before the shell runs.”**
 - 意思是：危险动作在执行前，必须由 **harness** 做决定，不是模型自己说“我会小心”。
 
