@@ -1,0 +1,92 @@
+s02: Tool Use - four tools added to s01
+Enter a question, press Enter to send. Type q to quit.
+
+s02 >> > read_file
+[English](./README.md) | [中文](./README-zh.md) | [日本語](./README-ja.md)
+
+<a href="https://trendshift.io/repositories/19746" target="_blank"><img src="https://trendshift.io/api/badge/repositories/19746" 
+**Learn Claude Code** is a tutorial/course repo by shareAI-lab about **harness engineering** for AI agents — building the scaffolding *around* an LLM rather than trying to code the intelligence itself.
+
+**Core thesis:**
+- "Agency" (perceiving, reasoning, acting) comes from model training, not from code orchestration. An agent product = **Model + Harness** (the model drives; the harness is the vehicle).
+- It pushes back on no-code "AI agent" platforms and prompt-chain/node-graph orchestration as brittle Rube Goldberg machines.
+- Harness = Tools + Knowledge + Observation + Action interfaces + Permissions.
+
+**What it teaches:** Starting from a minimal agent loop (while-loop calling the model, dispatching `tool_use` blocks, feeding results back), it adds one harness mechanism per chapter across 17 progressive lessons (root-level `s01`–`s17`, with legacy 12-lesson material in `docs/` and `agents/`):
+
+| Chapter | Mechanism |
+|---|---|
+| s01–s04 | Agent loop, tool use/dispatch, permissions, hooks |
+| s05–s08 | TodoWrite planning, subagents, skills (s07), context compaction |
+| s09–s12 | Memory, file-backed task graph, background tasks, cron scheduler |
+| s13–s15 | Agent teams (task claims + worktrees), MCP plugins, integrated harness |
+| s16–s17 | Workflow runtime (scripted orchestration, journal resume), goal loop (independent evaluator decides when to stop) |
+
+**Practical details:** Each chapter folder has English/Chinese/Japanese READMEs, a standalone runnable `code.py`, and SVG diagrams; setup is `pip install -r requirements.txt`, set `ANTHROPIC_API_KEY`, then `python s01_agent_loop/code.py`. There's also a Next.js web app in `web/` and tests. MIT licensed, with follow-on pointers to the author's Kode CLI/SDK and a sister repo `claw0` (always-on agent harnesses: heartbeat, cron, IM routing, memory, personality).
+
+s02 >> > write_file
+Wrote 15 bytes to test.py
+> read_file
+print("hello")
+> bash
+hello
+Created `test.py` containing `print("hello")`, read it back (contents confirmed), and ran it — output: `hello`.
+
+s02 >> > bash
+./.venv/lib/python3.12/site-packages/_pytest/__init__.py
+./.venv/lib/python3.12/site-packages/_pytest/_argcomplete.py
+./.venv/lib/python3.12/site-packages/_pytest/_code/__init__.py
+./.venv/lib/python3
+> bash
+./agents/__init__.py
+./agents/s01_agent_loop.py
+./agents/s02_tool_use.py
+./agents/s03_todo_write.py
+./agents/s04_subagent.py
+./agents/s05_skill_loading.py
+./agents/s06_context_compact.py
+./agents/s07_
+Found 54 project Python files (excluding `.venv`, `node_modules`, `.git`):
+
+**Chapter lessons (17)**
+- `s01_agent_loop/code.py` … `s17_goal_loop/code.py` — one runnable file per chapter (s05 also has `example/hello.py`)
+
+**Legacy 12-lesson track (`agents/`)**
+- `s01_agent_loop.py` … `s12_worktree_task_isolation.py`, plus `s_full.py` and `__init__.py`
+
+**Skills (`skills/agent-builder/`)**
+- `references/minimal-agent.py`, `references/subagent-pattern.py`, `references/tool-templates.py`, `scripts/init_agent.py`
+
+**Tests (`tests/`, 21 files)**
+- Smoke/behavior tests per mechanism: agent loop boundaries, agent teams, background tasks, compaction tool pairs, cron scheduler, goal loop, permission command words, readline/REPL prompts, skill loading, task system, todo-write string input, UTF-8/subprocess encoding, workflow & goal lessons, chapter READMEs, web scenarios
+
+**Other**
+- `test.py` — the file I created earlier
+
+Note: the raw `find` also hit `.venv/lib/python3.12/site-packages/` (anthropic SDK, pytest, etc.), which I excluded as third-party dependencies.
+
+s02 >> > read_file
+[English](./README.md) | [中文](./README-zh.md) | [日本語](./README-ja.md)
+
+<a href="https://trendshift.io/repositories/19746" target="_blank"><img src="https://trendshift.io/api/badge/repositories/19746" 
+> read_file
+anthropic>=0.25.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+> write_file
+Wrote 5094 bytes to SUMMARY.md
+> bash
+-rw-r--r--@ 1 Admin  staff  5130 Dec  1 14:29 SUMMARY.md
+     101 SUMMARY.md
+Read both files and created **`SUMMARY.md`** (101 lines, ~5 KB).
+
+**What it covers:**
+- **What the project is** — a 0-to-1 harness engineering course; thesis that agency comes from training, so agent product = Model + Harness (Tools + Knowledge + Observation + Action + Permissions).
+- **The invariant core** — the `agent_loop` code, abbreviated: the loop never changes, only the harness around it.
+- **Curriculum table** — all 17 chapters (s01 agent loop → s17 goal loop) with key concepts, plus the learning path and notable mottos.
+- **Repo layout** — root `s01–s17` canonical track vs. legacy 12-lesson `agents/`+`docs/` track (with a warning that chapter numbers don't map 1:1).
+- **Setup commands** — pip install, `.env` with `ANTHROPIC_API_KEY`, run a chapter, run the web app.
+- **requirements.txt breakdown** — `anthropic>=0.25.0` (LLM client), `python-dotenv>=1.0.0` (env loading), `pyyaml>=6.0` (skill/task/workflow config parsing), noting the deliberately minimal dependency set.
+- **Ecosystem + MIT license** — Kode CLI, Kode SDK, sister repo claw0.
+
+s02 >> 
