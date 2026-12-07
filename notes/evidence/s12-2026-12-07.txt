@@ -1,0 +1,54 @@
+s12: Cron Scheduler - run prompts on a local schedule
+Enter a question, press Enter to send. Type q to quit.
+
+s12 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] schedule_cron(['*/2 * * * *', 'run date'])
+  [cron] scheduled cron_650d4cc4: */2 * * * * -> run date
+[HOOK] list_crons([])
+  [cron] due cron_650d4cc4: run date
+[HOOK] Stop: session used 2 tool calls
+The job is scheduled and persisted:
+
+- **Job ID:** `cron_650d4cc4`
+- **Schedule:** `*/2 * * * *` — every 2 minutes
+- **Prompt:** `run date`
+- **Type:** recurring, durable (remains scheduled across restarts)
+
+Let me know if you'd like to change the interval or cancel it later.
+
+s12 >>   [cron] delivered cron_650d4cc4: run date
+[HOOK] bash(['date'])
+[HOOK] Stop: session used 3 tool calls
+`date` output:
+
+```
+Mon Dec  7 18:48:03 CST 2026
+```
+
+  [cron] due cron_650d4cc4: run date
+  [cron] delivered cron_650d4cc4: run date
+[HOOK] bash(['date'])
+[HOOK] Stop: session used 4 tool calls
+`date` output:
+
+```
+Mon Dec  7 18:50:02 CST 2026
+```
+
+[HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] list_crons([])
+[HOOK] Stop: session used 5 tool calls
+There's 1 cron job:
+
+| ID | Schedule | Prompt | Type |
+|---|---|---|---|
+| `cron_650d4cc4` | `*/2 * * * *` (every 2 minutes) | `run date` | recurring, durable |
+
+s12 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] cancel_cron(['cron_650d4cc4'])
+  [cron] cancelled cron_650d4cc4
+[HOOK] list_crons([])
+[HOOK] Stop: session used 7 tool calls
+Cancelled `cron_650d4cc4`. The job list is now empty — no cron jobs remain.
+
+s12 >> 

@@ -1,0 +1,19 @@
+s12: Cron Scheduler - run prompts on a local schedule
+Enter a question, press Enter to send. Type q to quit.
+
+s12 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] schedule_cron(['*/2 * * * *', 'run date'])
+  [cron] scheduled cron_f413ab5c: */2 * * * * -> run date
+  [cron] due cron_f413ab5c: run date
+[HOOK] list_crons([])
+[HOOK] Stop: session used 2 tool calls
+Done. Created `cron_f413ab5c`:
+
+- **Schedule:** `*/2 * * * *` — fires every 2 minutes
+- **Prompt:** `run date`
+- **Recurring:** yes
+- **Durable:** yes — it persists across restarts (confirmed still registered in the job list)
+
+To stop it later, cancel it with: `cancel_cron` on `cron_f413ab5c`.
+
+s12 >> 
