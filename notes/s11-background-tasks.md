@@ -56,3 +56,71 @@ TOOLS = [{
 ## 4. 一句话
 
 > s11 = 给 `bash` 加一个 `run_in_background` 开关；命令丢到后台线程，完成结果以 `<task_notification>` 注入下一轮 messages，而不是打印在终端。
+
+---
+
+## 5. 按“教程意图 → 预期 → 实际 → 偏差 → 根因”重讲
+
+### 5.1 教程为什么这么设计，为什么叫这些名字
+
+s11 要解决的是：**慢命令（npm install、跑全量测试、build）会阻塞 Agent Loop**。  
+所以教程引入两个东西：
+
+- **`run_in_background`**：`bash` 工具新增的布尔参数。名字的意思是“这次 bash 不要在当前工具调用里等，丢到后台线程去跑”。
+- **`<task_notification>`**：后台任务完成后的通知格式。名字的意思是“这是一个独立事件通知”，它**不复用原来的 `tool_use_id`**，因为原来的 tool_use 已经用一个“占位结果”回过了；一个 tool_use 只能有一个 tool_result。
+
+设计意图是：
+
+```text
+Turn 1: LLM 调 bash(run_in_background=true)
+        → 立即返回占位结果 + bg_id
+        → LLM 继续做别的事
+Turn 2: 做另一件同步的事（读文件）
+Turn 3: 开始新一轮前，collect 后台结果
+        → 以 <task_notification> 注入 messages
+```
+
+**关键点：后台任务不会主动“叫醒” Agent；它只在下一次 Agent Loop 开始时被收集。**
+
+### 5.2 教程预期我们得到什么
+
+| Prompt | 教程预期 |
+|---|---|
+| 1 | `pip list` 被送到后台，返回 `bg_id`；同时 `glob` 找到 .py；后续轮次收到 `task_notification`，任务 completed |
+| 2 | `npm install` 在后台跑；当前轮立刻 `read_file package.json`，不被 install 阻塞；后续收到完成通知 |
+| 3 | `sleep` 在后台跑；同时列 `.md`；后续轮次收到 `task_notification` |
+
+### 5.3 我们实际得到什么
+
+| Prompt | 实际 |
+|---|---|
+| 1 | `bg_0001` 启动；`glob` 找到 60 个 .py；下一轮 `[background] collected bg_0001: completed`。**基本符合预期**，但模型只说了“completed”，没有把 pip list 内容完整展开 |
+| 2 | `npm install` 在**仓库根**执行，立刻失败：`ENOENT ... package.json`；`read_file package.json` 也失败；模型发现真正的 `package.json` 在 `web/`。**没有出现“install 在后台跑、同时读配置”的场景** |
+| 3 | `bg_0003` 启动；下一轮模型报告 sleep 完成；终端只打印 `[background] started/collected`，**没有打印 `<task_notification>` 原文**；`.md` 列表被 `web/node_modules` 污染（325 个匹配，178 个是依赖 README） |
+
+### 5.4 为什么没按教程预期得到
+
+**Prompt 2 的根因：CWD / 仓库布局不匹配教程假设。**
+
+- 教程的示例假设“当前目录是一个 npm 项目”，所以 `npm install` 会跑；
+- 这个仓库根目录是 **Python 项目**（`requirements.txt`、`.venv`），Node 项目在 `web/`；
+- 根目录只有 `package-lock.json`（很可能是历史遗留），没有 `package.json`；
+- 所以 `npm install` 立即报 `ENOENT`，根本不存在“后台等待”这个慢任务。
+
+**Prompt 3 的根因：通知是“消息注入”，不是“终端打印”。**
+
+- `collect()` 生成 `<task_notification>`，由 `inject_background_results()` 塞进 messages；
+- 终端只打印 `[background] collected bg_0001: completed`；
+- 所以按“终端观察”永远看不到 XML 原文；只能从模型下一轮回答推断它收到了。
+- 另外我们第一次跑时在 `q` 之后立刻退出，`bg_0003` 还没被下一轮收集；补跑“等待收集”才看到模型报告完成。
+
+**Prompt 1 基本符合，但有两个小偏差：**
+
+- `pip list` 太快/后台完成，模型没有展示完整 list，只报告 completed；
+- `glob('**/*.py')` 的 60 个结果里没有明显 `.venv` 噪声（s11 的 glob 可能过滤了隐藏目录），但 `.md` 那次就没过滤 `node_modules`。
+
+### 5.5 一句话总结
+
+> **教程预期**是“后台慢任务 + 立即做别的事 + 下一轮收通知”；  
+> **实际**是 Prompt 1 基本成立、Prompt 2 因仓库根没有 `package.json` 直接失败、Prompt 3 通知被注入 messages 而不是打印终端；  
+> **根因**不是 s11 机制坏了，而是**教程示例假设的 CWD/仓库布局与实际不一致**，以及**通知的可观测方式与教程观察点的假设不一致**。
