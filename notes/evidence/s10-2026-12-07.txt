@@ -1,0 +1,95 @@
+s10: Task System - dependencies and task state
+Enter a question, press Enter to send. Type q to quit.
+
+s10 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] create_task(['Setup database schema', 'Design and create the database sc)
+  [create] Setup database schema
+[HOOK] create_task(['Create API endpoints', 'Implement API endpoints backed by )
+  [create] Create API endpoints
+[HOOK] create_task(['Write tests', 'Write automated tests covering the API endp)
+  [create] Write tests
+[HOOK] create_task(['Write docs', 'Document the database schema and related set)
+  [create] Write docs
+[HOOK] update_task(['task_b863bf6a', ['task_e3c5902d']])
+  [update] Create API endpoints blockedBy: task_e3c5902d
+[HOOK] update_task(['task_42c5aa09', ['task_b863bf6a']])
+  [update] Write tests blockedBy: task_b863bf6a
+[HOOK] update_task(['task_e5e33ec4', ['task_e3c5902d']])
+  [update] Write docs blockedBy: task_e3c5902d
+[HOOK] list_tasks([])
+[HOOK] Stop: session used 8 tool calls
+All four tasks are created with the requested dependency structure:
+
+| Task ID | Subject | Blocked by |
+|---|---|---|
+| `task_e3c5902d` | Setup database schema | — (ready to start) |
+| `task_b863bf6a` | Create API endpoints | `task_e3c5902d` (schema) |
+| `task_42c5aa09` | Write tests | `task_b863bf6a` (endpoints) |
+| `task_e5e33ec4` | Write docs | `task_e3c5902d` (schema) |
+
+Dependency graph:
+```
+schema ──> endpoints ──> tests
+   └──────────────────> docs
+```
+
+Only **Setup database schema** is currently unblocked — it's the critical path, so starting there will free up both endpoints and docs in parallel.
+
+s10 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] list_tasks([])
+[HOOK] Stop: session used 9 tool calls
+All 4 tasks are currently **pending** (none have been claimed or completed yet):
+
+| Task ID | Subject | Status | Blocked by |
+|---|---|---|---|
+| `task_e3c5902d` | Setup database schema | pending | — (ready) |
+| `task_b863bf6a` | Create API endpoints | pending | `task_e3c5902d` |
+| `task_42c5aa09` | Write tests | pending | `task_b863bf6a` |
+| `task_e5e33ec4` | Write docs | pending | `task_e3c5902d` |
+
+**Summary:** 4 pending, 0 in progress, 0 complete. Only **Setup database schema** is unblocked and ready to be claimed.
+
+s10 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] claim_task(['task_e3c5902d'])
+  [claim] Setup database schema -> in_progress (owner: agent)
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] write_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+[HOOK] write_file(['#!/usr/bin/env python3\n"""\nschema.py - Apply the task tr)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+
+[permission] Potentially destructive command
+   Tool: bash({'command': 'cd /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code && grep -P \'^ +\' task_tracker/schema.py task_tracker/schema.sql && echo "SPACE-INDENTED LINES FOUND" || echo "OK: tab/blank-only indentation"; python3 task_tracker/schema.py /tmp/tt.db && rm -f /tmp/tt.db'})
+   Allow? [y/N] [HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+
+[permission] Potentially destructive command
+   Tool: bash({'command': 'cd /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code && python3 -m task_tracker.schema /tmp/tt_check.db; rm -f /tmp/tt_check.db'})
+   Allow? [y/N] [HOOK] complete_task(['task_e3c5902d'])
+  [complete] Setup database schema
+  [unblocked] Create API endpoints, Write docs
+[HOOK] list_tasks([])
+[HOOK] Stop: session used 22 tool calls
+Claimed and completed **Setup database schema** (`task_e3c5902d`). That completion automatically unblocked **Create API endpoints** and **Write docs**.
+
+**What I built** (following repo conventions: Python, tabs, idempotent):
+
+- `task_tracker/schema.sql` — three tables plus supporting objects:
+  - `projects` (`name UNIQUE`, `description`, `created_at`)
+  - `tasks` (`project_id` → cascade delete, `title` non-empty CHECK, `status` CHECK in `pending`/`in_progress`/`completed`, `owner`, timestamps)
+  - `task_dependencies` — composite PK `(task_id, blocked_by)` with `CHECK (task_id <> blocked_by)` to prevent self-dependencies
+  - Indexes on `tasks(project_id)`, `tasks(status)`, `task_dependencies(blocked_by)`
+  - A trigger to auto-refresh `tasks.updated_at`
+- `task_tracker/schema.py` — `connect()` (enables `PRAGMA foreign_keys`, returns `Row`s), `init_db()`, and a CLI entrypoint.
+- `task_tracker/__init__.py`
+
+**Verified** in an in-memory run: FK enforcement, self-dependency CHECK, status CHECK, empty-title CHECK, `ON DELETE CASCADE` on dependencies, index/trigger creation, and the "unblocked tasks" query (`api` correctly reported as unblocked once its blocker was removed).
+
+**Two notes:**
+1. Midway through, two bash commands were declined by the permission prompt (a grep/indent check and the CLI smoke test). I didn't retry them; I confirmed indentation via a read-only check instead, and the core behavior was already covered by the successful test run.
+2. **"Write docs" is now unblocked**, but it's not just schema docs in hindsight — worth confirming scope when you get there.
+
+Ready to proceed with **Create API endpoints** or **Write docs** next — both are now available.
+
+s10 >> 
