@@ -124,3 +124,73 @@ Turn 3: 开始新一轮前，collect 后台结果
 > **教程预期**是“后台慢任务 + 立即做别的事 + 下一轮收通知”；  
 > **实际**是 Prompt 1 基本成立、Prompt 2 因仓库根没有 `package.json` 直接失败、Prompt 3 通知被注入 messages 而不是打印终端；  
 > **根因**不是 s11 机制坏了，而是**教程示例假设的 CWD/仓库布局与实际不一致**，以及**通知的可观测方式与教程观察点的假设不一致**。
+
+---
+
+## 6. 每个 prompt 到底在测试什么
+
+教程这三个 prompt 不是随便举例，而是**三层递进测试**：
+
+### Prompt 1：后台 API 的“冒烟测试”
+
+```text
+Run pip list in the background and find all Python files in this directory
+```
+
+**测试目标：**
+
+1. `run_in_background=True` 是否真的把命令送进后台（而不是仍然同步阻塞）；
+2. 是否立即返回 `bg_id` 和占位 tool_result；
+3. 同一轮里，同步的 `glob` 是否还能继续执行；
+4. 下一轮是否能把 `bg_0001` 的结果收集回来。
+
+**通过标准：** 看到 `[background] started bg_0001` + `glob` 结果 + 后续 `[background] collected bg_0001: completed`。
+
+**为什么用 `pip list`：** 它比 `sleep` 真实（确实要启动 Python、读环境），又比 `npm install` 快，适合做“最小可用”的冒烟测试。
+
+### Prompt 2：慢任务与同步任务的“重叠测试”
+
+```text
+Run npm install (use run_in_background) and while waiting, read package.json
+```
+
+**测试目标：**
+
+1. 一个真正慢的任务（`npm install`）放后台后，主循环是否**不被阻塞**；
+2. 同一轮/下一轮能不能继续做同步任务（`read_file package.json`）；
+3. 两个任务的结果是否都能拿到：读文件立即返回，install 完成后再通知；
+4. 验证“慢操作不挡路”这个核心卖点。
+
+**通过标准：** install 还在跑时，`read_file` 已经返回内容；后续收到 install 的完成通知。
+
+**为什么用 `npm install`：** 它是教程里“慢操作”的典型代表；而且 `read_file` 是快的，能形成明显对比。
+
+> 我们这次失败在“仓库根没有 package.json”，所以**还没测到重叠，就先在环境假设上失败了**。
+
+### Prompt 3：后台生命周期与通知收集的“时序测试”
+
+```text
+Run a short sleep in the background, then list all Markdown files
+```
+
+**测试目标：**
+
+1. 短后台任务能否正常启动、完成；
+2. 完成结果是否在**下一轮**以 `<task_notification>` 形式被收集；
+3. 任务不会主动叫醒 Agent，而是等下一次 Loop 开始才注入；
+4. 列 Markdown 时，是否会被依赖目录噪声干扰（`web/node_modules`）。
+
+**通过标准：** `bg_0003` 启动；下一轮模型能报告 sleep 完成；理想情况下能看到 `<task_notification>` 的内容（实际只在 messages 里，终端不打印）。
+
+**为什么用 `sleep`：** 时间可控（5 秒），能稳定制造“后台还没完成 → 下一轮收集”的时序，不像 npm install 那样长短不可控。
+
+## 7. 教程为什么这样设计
+
+| Prompt | 测试层级 | 设计意图 |
+|---|---|---|
+| 1 | **API 冒烟** | 先证明 `run_in_background` 这条路能通 |
+| 2 | **非阻塞重叠** | 再证明慢任务不会挡住主循环 |
+| 3 | **通知时序** | 最后证明完成结果会在后续轮次被收集 |
+
+这就是典型的“先最小可用，再核心价值，再边界时序”的测试设计。  
+我们这次的偏差也正好说明：**如果环境假设不成立（Prompt 2 没有 package.json），测试会先死在环境上，而不是死在机制上。**
