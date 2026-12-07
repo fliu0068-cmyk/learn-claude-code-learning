@@ -74,3 +74,37 @@ Use a subtask to find what testing framework this project uses
 3. 为什么现在？先有单 Agent loop，才能谈委派。
 4. 代价？token/延迟/摘要丢失/非沙箱/单层。
 5. 后面谁修？s08 压缩、s13 团队、s07 技能。
+
+---
+
+## 8. subagent 在 loop 里的位置（结构图）
+
+**父 loop 的结构没变**，只是工具表里多了一项：
+
+```text
+父 Agent loop
+  LLM(messages=A, tools=base+task)
+    → tool_use(task, prompt)
+    → handler: run_subagent(prompt)
+         ┌─ 子 Agent loop（嵌套）
+         │   messages=B = [prompt]
+         │   LLM(B, tools=base)
+         │     → tool_use(bash/read/...)
+         │     → execute
+         │     → tool_result 回填 B
+         │   ... 直到没有 tool_use
+         └─ return final_text
+    → 把 final_text 作为 task 的 tool_result 回填 A
+  LLM(A) 继续
+```
+
+- 父 loop 仍然只有：LLM → tool_use → 执行 → 回填 → 再 LLM；
+- `task` 和其他工具一样，走 `TOOL_HANDLERS` 查表；
+- 区别只在：`run_subagent` 这个 handler 内部又跑了一个 loop；
+- 子 Agent 的 `messages=B` 是全新的，父的 A 不会传进去；
+- 子 Agent 没有 `task` 工具，所以不能再委派；
+- 父 Agent 阻塞等待子 Agent 结束，不是并行。
+
+## 9. 一句话
+
+> subagent 不是 loop 的新阶段，而是 **一个“内部会跑 loop 的工具”**；父 loop 不变，工具表 +1。
