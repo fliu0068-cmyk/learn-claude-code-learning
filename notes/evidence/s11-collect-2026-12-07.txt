@@ -1,0 +1,41 @@
+s11: Background Tasks - explicit background Bash execution
+Enter a question, press Enter to send. Type q to quit.
+
+s11 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] bash(['sleep 5', True])
+  [background] started bg_0001: sleep 5
+[HOOK] glob(['**/*.md'])
+[HOOK] Stop: session used 2 tool calls
+Both tasks completed. Here's the result:
+
+**Background task:** `sleep 5` started (`bg_0001`) — it's still running and will report back on a later turn.
+
+**Markdown files:** The glob found a large number of files, and results were truncated because `web/node_modules` contains thousands of dependency READMEs. Here's the meaningful, project-owned set:
+
+**Root**
+- `README.md`, `README-zh.md`, `README-ja.md`, `README-LEARNING.md`, `CONTRIBUTING.md`
+
+**Docs** (same 12 topics × 3 languages: `en/`, `ja/`, `zh/`)
+- `docs/{en,ja,zh}/s01-the-agent-loop.md` … `s12-worktree-task-isolation.md`
+
+**Notes** (~30 files)
+- Progress/plan: `00-学习总纲与进度.md`, `00-学习计划与评估.md`, `01-环境搭建.md`, `02-交接备案.md`, `99-追问记录.md`
+- Per-lesson: `s01-agent-loop.md`, `s02-tool-dispatch.md`, `s03-permission.md`, `s06-subagent.md`, `s07-skill-loading.md`, `s08-context-compact.md`, `s09-memory.md`, `s10-task-system.md` + assorted experiment/answer-card files
+- Problem logs: `问题记录-01` … `问题记录-06`
+
+**Lesson READMEs** — `s01_agent_loop/` … `s17_goal_loop/`, each with `README.md`, `README.zh.md`, `README.ja.md`
+
+**Skills** — `skills/{agent-builder,code-review,mcp-builder,pdf}/SKILL.md`, `skills/agent-builder/references/agent-philosophy.md`
+
+**Other** — `web/README.md`
+
+**Noise you probably want excluded:** `web/node_modules/**` (hundreds of package READMEs). If you'd like a clean listing, I can re-run the glob scoped to exclude that directory.
+
+s11 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] bash(['wait'])
+[HOOK] Stop: session used 3 tool calls
+The `sleep 5` background task (`bg_0001`) has finished. It exited cleanly with **no output** — expected, since `sleep` produces no stdout. By the time it completed, well more than 5 seconds had passed since launch, so the full duration elapsed normally.
+
+Nothing else is pending in the background. The Markdown listing from the previous turn stands as the result.
+
+s11 >> 

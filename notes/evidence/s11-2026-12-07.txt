@@ -1,0 +1,90 @@
+s11: Background Tasks - explicit background Bash execution
+Enter a question, press Enter to send. Type q to quit.
+
+s11 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] bash(['pip list', True])
+  [background] started bg_0001: pip list
+[HOOK] glob(['**/*.py'])
+[HOOK] Stop: session used 2 tool calls
+Both tasks are started/complete:
+
+**1. `pip list`** — running in background (task `bg_0001`). I'll check the output when it completes on a later turn.
+
+**2. Python files found** — 60 files total across the project:
+
+| Location | Files |
+|---|---|
+| `agents/` | 14 (`__init__.py`, `s01`–`s12`, `s_full.py`) |
+| `s01_agent_loop/` … `s17_goal_loop/` | 17 chapter `code.py` files (plus `s05_todo_write/example/hello.py`) |
+| `skills/agent-builder/` | 5 (3 references, 1 script, plus its own structure) |
+| `tests/` | 22 test modules |
+
+A few structural notes: the numbered directories (`s01_…` through `s17_…`) each contain a standalone `code.py`, while `agents/` holds parallel library versions of the first twelve lessons plus a combined `s_full.py`. The `tests/` suite covers most chapters individually, with extra edge-case tests for things like compaction tool pairs, UTF-8 I/O, and command-word parsing.
+
+s11 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+  [background] collected bg_0001: completed
+[HOOK] bash(['npm install', True])
+  [background] started bg_0002: npm install
+[HOOK] read_file(['package.json'])
+[HOOK] bash(['ls -a; echo "---"; uptime 2>/dev/null | head -1'])
+  [background] collected bg_0002: failed
+[HOOK] Stop: session used 5 tool calls
+Both operations failed, for the same root cause: **there is no `package.json` in this directory.**
+
+- `npm install` → exited 254 with `ENOENT ... package.json`
+- `read_file package.json` → `No such file or directory`
+- `pip list` (from the previous turn) → completed fine, showing an `anthropic 2.15.0`-based Python environment
+
+This is a Python project, not a Node one. The evidence in the directory listing:
+
+- `requirements.txt` — the Python dependency manifest
+- `.venv/` — an active virtualenv
+- `.pytest_cache/`, plus 22 `tests/test_*.py` modules
+
+The one Node artifact present is `package-lock.json`, but it's orphaned — a lockfile without its manifest can't be installed from. That's likely what made `npm install` look plausible.
+
+Two things worth flagging about the `package-lock.json`:
+
+1. **It may be stale or vestigial**, e.g. left over from a tool that once scaffolded `web/` front-end assets (there's a `web/` directory that browsers/tooling may serve).
+2. **Installing from a lockfile alone is not safe anyway** — you can regenerate a manifest with `npm init -y` first, but a bare lockfile gives no guarantee about intended dependencies or scripts.
+
+If the goal was to set up this project's dependencies, the correct command is:
+
+```bash
+.venv/bin/pip install -r requirements.txt
+```
+
+I haven't run that, since the installs so far were explicitly requested as npm/pip operations. Let me know if you want me to install the Python requirements, or to inspect `web/` and `package-lock.json` to see whether a Node toolchain is actually needed somewhere.
+
+s11 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] bash(['sleep 5 && echo done', True])
+  [background] started bg_0003: sleep 5 && echo done
+[HOOK] glob(['**/*.md'])
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] Stop: session used 8 tool calls
+Short sleep is running in the background (`bg_0003`, 5s); I'll report its result on a later turn. Meanwhile, here are the Markdown files — with an important correction to the raw listing above.
+
+**The unfiltered glob returned 325 matches, but 178 of those are dependency READMEs inside `web/node_modules/`.** Those aren't project documentation, and the tool truncated the output before reaching the end, so the raw list was misleading. Filtering them out:
+
+- **147 Markdown files** belong to the project itself
+- **178** are `node_modules` package docs (noise)
+
+The 147 break down as:
+
+| Location | Count | What it is |
+|---|---|---|
+| `README.md` + `README-{LEARNING,ja,zh}.md`, `CONTRIBUTING.md` | 5 | Root-level entry docs, 4 languages |
+| `docs/{en,ja,zh}/s01–s12-*.md` | 36 | Lesson docs, 12 chapters × 3 languages |
+| `s01_…` – `s17_…/README{,.ja,.zh}.md` | 51 | Per-chapter READMEs, 17 chapters × 3 languages |
+| `notes/` | 41 | Your study notes (see below) |
+| `skills/*/SKILL.md` + `references/` | 6 | Skill definitions (agent-builder, code-review, mcp-builder, pdf) |
+| `web/README.md` | 1 | Web front-end |
+
+Two things I noticed while sorting:
+
+1. **The `web/` directory explains the earlier `npm` confusion.** `web/node_modules/` exists and is populated, so a Node toolchain *is* in use here — just scoped to `web/`, not the repo root. That's why the root `npm install` failed: the lockfile at root is likely orphaned, and the real `package.json` should be inside `web/`. Worth confirming if you still want that install run.
+2. **`notes/` is the intellectually substantive part** — 41 files including `` notes/00-学习总纲与进度.md `` (curriculum/progress), `` notes/02-交接备案.md `` (handoff record), experiment logs per chapter (`s01-三个prompt实验.md`, `s02-四个prompt实验.md`, etc.), and seven `` notes/问题记录-*.md `` bug write-ups. Titles like `` 问题记录-02-Gate2被unlink绕过.md `` and `` 问题记录-04-PostToolUse阈值不可能触发.md `` suggest you've been documenting harness flaws you found, not just transcribing lessons.
+
+Note the language coverage is asymmetric: docs and chapter READMEs stop at `s12` (Worktree Task Isolation), while `s13`–`s17` have READMEs in the chapter dirs but no `docs/` equivalents. If the `docs/` set is meant to track all chapters, that's a gap.
+
+s11 >> 
