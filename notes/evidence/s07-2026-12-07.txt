@@ -1,0 +1,133 @@
+s07: Skill Loading - catalog first, full content on demand
+Enter a question, press Enter to send. Type q to quit.
+
+s07 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] Stop: session used 0 tool calls
+There are four skills available:
+
+1. **agent-builder** — Design and build AI agents for any domain. Use when you want to create an agent or assistant, understand agent architecture and agentic patterns (capabilities, subagents, planning, skill mechanisms), or learn about Claude Code/Cursor internals. Especially useful for building agents for business, research, creative, or operational tasks.
+
+2. **code-review** — Perform thorough code reviews with security, performance, and maintainability analysis. Use when you want code reviewed, bugs checked, or a codebase audited.
+
+3. **mcp-builder** — Build MCP (Model Context Protocol) servers that give Claude new capabilities. Use when you want to create an MCP server, add tools to Claude, or integrate external services.
+
+4. **pdf** — Process PDF files: extract text, create PDFs, and merge documents. Use when you want to read a PDF, create a PDF, or work with PDF files.
+
+Want me to load any of these into context, or start on a task that uses one?
+
+s07 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] load_skill(['code-review'])
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] Stop: session used 17 tool calls
+All subprocess calls do have timeouts. The `TODO` matches are a class name, not markers — no real TODO/FIXME. One notable complexity signal: `spawn_teammate_thread` is 320 lines. I have enough to write the review.
+
+## Code Review: learn-claude-code (Python agent harness, s01–s17)
+
+### Summary
+A well-tested educational reimplementation of a Claude Code–style agent harness across 17 progressive lessons. **503 tests pass**, dependencies are pinned loosely but soundly (`pip check` clean), and the code is deliberately small and readable. Main concerns are the intended-purpose security model around `shell=True` execution and a few copy-paste consistency gaps across lesson files.
+
+### Critical Issues
+1. **`shell=True` on model-controlled input, gated only by a substring deny-list** (`agents/s*.py`, `s01–s08/code.py`): the bash tool executes whatever the model emits. Deny-lists like `["rm -rf /", "sudo", ...]` are trivially bypassed (`rm -rf /*`, `r''m -rf /`, `$(sudo ...)`, `curl ... | sh`, `:(){ :|:& };:`). s03+ adds a user-approval gate, but s01/s02/s05/s06/s08 rely on the substring check alone.
+   - Impact: arbitrary code execution as the invoking user.
+   - Fix: For a teaching repo this is acceptable *if documented as such* — and it is, to a degree. For any real use, replace with an allow-list or run inside a container. At minimum, add a bold "NOT a security boundary" note in the README of each lesson that ships the deny-list.
+
+2. **s03 rule regex is partially redundant / inconsistent with the deny-list** (`s03_permission/code.py`): `contains_destructive_command` uses a word-boundary regex, but the rule also does `any(kw in ... for kw in ["rm ", "> /etc/", "chmod 777"])` — so `rm\t/path` or `rm --preserve-root /` slips past the `"rm "` substring while the regex catches `rm`. Two overlapping matchers with different semantics = confusing and easy to regress.
+   - Fix: Collapse to a single normalized matcher; unit-test both `rm ` and `rm\t`.
+
+### Improvements
+1. **`def run(prompt, history=[])`** (`skills/agent-builder/scripts/init_agent.py:54`): classic mutable-default-argument bug — the scaffold's history persists across invocations. Fix: `history=None` → `history = [] if history is None else history`. This is exactly the anti-pattern the skill's own checklist flags.
+2. **`requested permission` gate not threaded through background tasks** (`agents/s08_background_tasks.py`): `_execute` runs the raw `command` in a thread with no deny-list check, so `background_run` bypasses the gate that `run_bash` applies. Route background commands through the same guard.
+3. **`ast.literal_eval` fallback for todos** (`s15_integrated_harness/code.py:1080`, `s05_todo_write/code.py:131`): safe from code-exec, but accepting arbitrary Python literals after JSON fails can mask malformed input. Consider JSON-only and return a clean error — the tests already cover the string path.
+4. **`spawn_teammate_thread` is 320 lines** (`s15_integrated_harness/code.py:1385`); `agent_loop` is 123. Extract the prompt-build / tool-dispatch / finalize phases into helpers.
+5. **`BackgroundManager.tasks` mutated outside the lock** (`agents/s08_background_tasks.py:87–88`): only the notification queue is guarded. `check()`/`drain_notifications()` can observe a half-updated dict. Guard all shared state, or document the single-writer assumption.
+6. **Duplicated `run_bash` / `safe_path` / `TOOL_HANDLERS` across every `sXX/code.py` and `agents/sXX.py`**: intentional for a from-scratch learning repo, but a shared `_common.py` would cut ~1000 lines of drift (and the drift is real — e.g., s02's `run_bash` has a deny-list, s03's does not, relying on the pipeline instead).
+7. **`except Exception as e: return f"Error: {e}"`** everywhere: good for agent-loop robustness (the model sees the error as a tool result), but it also swallows `KeyboardInterrupt`-adjacent programming errors as tool output. Fine for lessons; in `s_full.py` consider logging unexpected exceptions.
+
+### Security scan notes
+- **Secrets**: no hardcoded credentials. Test files correctly use `'test-key'` sentinels. `.env` is present locally but `.gitignore`-covered (verified via clean `git status`). ✅
+- **YAML**: uses `yaml.safe_load` — correct. ✅
+- **Path traversal**: `safe_path` / `is_relative_to(WORKDIR)` consistently applied in file tools across s02+. ✅
+- **Subprocess timeouts**: every `subprocess.run` I inspected has a `timeout=` (120s/300s/30s). ✅
+- **Dependencies**: `pip-audit` not installed; `pip check` reports no broken requirements. Recommend adding `pip-audit` to CI.
+- **No `eval`/`exec`/`pickle.load`/bare `except:`** found. ✅
+
+### Positive Notes
+- Genuinely thorough test suite (503 tests + 118 subtests) covering boundaries, UTF-8 encoding, tool-pair compaction, REPL quit/EOF, and background tasks — unusually rigorous for a tutorial.
+- `errors="replace"` on all subprocess captures: correctly handles non-UTF-8 tool output, a subtlety most implementations miss.
+- Consistent `is_relative_to` path-sandboxing instead of string-prefix checks.
+- Clear, honest docstrings explaining **why** each lesson exists; the "key insight" framing is excellent pedagogy.
+- Graceful `readline` import fallback and correct ANSI-width handling (`\001/\002`) in prompts.
+
+### Verdict
+- [ ] Ready to merge
+- [x] **Needs minor changes** — Fix the `history=[]` mutable default in the scaffold script, route `background_run` through the deny-list, and document that the substring deny-list is not a security boundary. None of these are merge-blockers for a teaching repo, but items 1–2 are genuine correctness/consistency bugs. The core lesson code (s01–s17) plus tests look solid.
+
+Want me to apply the three concrete fixes (mutable default, background deny-list, s03 matcher consolidation)?
+
+s07 >> [HOOK] UserPromptSubmit: working in /Users/Admin/Documents/deepseek-harness/default-workspace/interview-prep/projects/learn-claude-code
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] load_skill(['agent-builder'])
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[HOOK] Stop: session used 24 tool calls
+Everything checks out — the legacy mapping table matches the `agents/` files, s07 reads from the real `skills/` dir, and s08's four named steps match what the README and code advertise. Here's the review, framed through the agent-builder skill's principles.
+
+## Code Review: README.md (project overview & curriculum contract)
+
+### Summary
+A strong, opinionated README that frames the product correctly per the agent-builder skill: *"the model is the driver, the harness is the vehicle."* It is factually accurate against the codebase — all 17 chapter links resolve, every "key concepts" term in the table exists in its `code.py`, the legacy→current mapping matches the actual `agents/` files, and s07/s08 descriptions match the implementations I inspected. Not a correctness problem — an editorial/structural one.
+
+### Verification performed (evidence, not vibes)
+- ✅ All 17 `sNN_*/README.md` + `code.py` exist.
+- ✅ Advertised concepts present in code: `TOOL_HANDLERS`, `PERMISSION_RULES`, `PreToolUse`/`PostToolUse`, `blockedBy`, `worktree`, `journal`, goal evaluation, the four compaction steps (`tool_result_budget`/`snip_compact`/`micro_compact`/`compact_history`).
+- ✅ Legacy mapping table (old s01–s12 → new) matches the 13 files in `agents/`.
+- ✅ `s07` genuinely loads from the real `skills/` directory; `.env.example` ships `ANTHROPIC_API_KEY`; `requirements.txt`, `web/`, `tests/` all present.
+- ✅ Architecture described ("one loop + tools + skills + compaction + subagents + tasks + teams + worktrees + permissions + hooks + memory + MCP") maps 1:1 to s01–s17.
+
+### Strengths (aligned with agent-builder principles)
+- **Correct philosophy.** The "What an Agent Is NOT" / "Agency is trained, not coded" sections are exactly the skill's core message — it actively warns against the over-engineering / rigid-workflow anti-patterns.
+- **The harness decomposition is spot-on.** `Harness = Tools + Knowledge + Observation + Action + Permissions` is a clean, teachable frame that mirrors the skill's "Three Elements" (Capabilities / Knowledge / Context).
+- **Progressive complexity is explicit.** The 7-stage learning path maps to the skill's Levels (Basic → Planning → Subagents → Skills → …) and even echoes *"most agents never need to go beyond Level 2."*
+- **Honest positioning.** Documents the legacy-track / current-track split and a mapping table — rare and useful.
+- **Good pedagogical mottos** per lesson; the ASCII loop diagram and Mermaid graph give two entry points to the same mental model.
+
+### Issues / Improvements
+1. **Dated/unverifiable model claim** (`agents/` scaffold, echoes in spirit to README): the scaffold defaults to `"claude-sonnet-5-5"` — a model id that doesn't exist publicly. The README's tone implies runnable-as-is; a reader copying the scaffold gets an immediate API error. Fix: default to a real id or read strictly from env with no fake fallback.
+2. **"Key Concepts" column slightly oversells s06** (`| s06 | Subagent | fresh messages[] / context isolation`) — it lists no API/identifier (unlike neighbors), but that's accurate since s06 has no special symbol; acceptable, optional to normalize.
+3. **Quick Start omits the env vars the code actually requires.** Code does `os.environ["MODEL_ID"]` (and optionally `ANTHROPIC_BASE_URL`); the Quick Start only says "configure ANTHROPIC_API_KEY." A first-run will `KeyError` on `MODEL_ID`. Fix: add `MODEL_ID=...` to `.env.example` and the Quick Start, or give it a default.
+4. **`pip install -r requirements.txt` is unpinned enough to drift** (`anthropic>=0.25.0`) given the lessons use modern features (`errors=`, streaming/`tool_use`). Recommend a pinned `requirements.lock` or lower-bound bump matching what the tests actually import.
+5. **README is 456 lines and front-loads ~120 lines of philosophy before any orientation.** Per the skill's own "context is precious / load on demand" principle, consider a short TL;DR + collapsible `<details>` for the DeepMind/OpenAI/Tencent history. The material is great; its position is the issue.
+6. **No explicit security disclaimer.** Given every lesson ships `subprocess.run(..., shell=True)` on model output, the README (which sells "control permissions / sandbox isolation") should say plainly: *these are teaching harnesses, not hardened sandboxes.* That's the one claim-vs-reality gap worth closing.
+7. **Web Platform step assumes `web/.next` build state**; `cd web && npm install && npm run dev` is correct, but mention Node version if the Next/Turbopack build is sensitive (I saw `.next/dev` turbopack artifacts).
+
+### Positive Notes
+- Zero broken internal links across 17 chapters + translations — better than most repos this size.
+- The legacy→current mapping table prevents the single most common reader confusion.
+- Cross-references to sister repo `claw0` are clearly scoped, not scope-creep.
+- Voice is confident and earns it — every architectural claim is backed by a chapter.
+
+### Verdict
+- [x] **Ready to merge** — as documentation it's accurate and high-quality.
+- **Recommended (non-blocking) follow-ups:** add `MODEL_ID` to Quick Start + `.env.example`, add the "not a sandbox" disclaimer, and fix the scaffold's fictional model id.
+
+Want me to apply those three README/doc fixes (Quick Start env vars, security disclaimer, scaffold model id) now?
+
+s07 >> 
