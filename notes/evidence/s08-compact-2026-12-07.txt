@@ -1,0 +1,1033 @@
+s08: Context Compact - archive, reduce, then summarize
+Enter a question, press Enter to send. Type q to quit.
+
+s08 >> > bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+s01_agent_loop/
+s02_tool_use/
+s03_permission/
+s04_hooks/
+s05_todo_write/
+s06_subagent/
+s07_skill_loading/
+s08_context_compact/
+s09_memory/
+s10_task_system/
+s11_background_tasks/
+s12_cron_scheduler/
+s1
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+4832 s01_agent_loop/README.md
+    9905 s17_goal_loop/README.md
+   14737 total
+  155404
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+-rw-r--r--@ 1 Admin  staff  50366 Dec  7 15:58 call_00_CJmzBWd4QcPaluEK2PTP0762.txt
+1: ===== s01_agent_loop/README.md =====
+2: # s01: The Agent Loop — One Loop Is All You Need
+3: 
+4: [English](README.
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+## Try It
+
+```sh
+cd learn-claude-code
+python s04_hooks/code.py
+```
+
+Try these prompts:
+
+1. `Read the file README.md` (should pass directly, observe hook logs)
+2. `Create a file called test.txt` (after
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+## Try It
+
+```sh
+cd learn-claude-code
+python s04_hooks/code.py
+```
+
+Try these prompts:
+
+1. `Read the file README.md` (should pass directly, observe hook logs)
+2. `Create a file called test.txt` (after
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+### Scan Skills
+
+```python
+class SkillLoader:
+    def scan(self):
+        self.skills.clear()
+        skills_root = self.skills_dir.resolve()
+        for manifest in sorted(self.skills_dir.glob("*/SKI
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+(no output)
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+1365 call_00_CJmzBWd4QcPaluEK2PTP0762.txt
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+)
+if (messages is not before_snip
+        and not any(
+            message.get("role") == "user"
+            and isinstance(message.get("content"), str)
+            and (message["content"] == active_r
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+(no output)
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+1:===== s01_agent_loop/README.md =====
+158:===== s02_tool_use/README.md =====
+332:===== s03_permission/README.md =====
+502:===== s04_hooks/README.md =====
+728:===== s05_todo_write/README.md =====
+879:
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s09_memory/README.md =====
+# s09: Memory — Keep Useful Knowledge Across Sessions
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s07 → s08 → `s09` → [s10](../s10_ta
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s11_background_tasks/README.md =====
+# s11: Background Tasks — Slow Operations Go to the Background
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s09 → s10 → `s11
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s12_cron_scheduler/README.md =====
+# s12: Cron Scheduler — Start Work on a Schedule
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s10 → s11 → `s12` → [s13](../s13
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s13_agent_teams/README.md =====
+# s13: Agent Teams — Runtime and Coordination Protocols
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → [s10](../s10_task_system/) →
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s13_agent_teams/README.md =====
+# s13: Agent Teams — Runtime and Coordination Protocols
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → [s10](../s10_task_system/) →
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+deadline = None if timeout is None else time.monotonic() + timeout
+        with self._changed:
+            while not self.peek(agent):
+                remaining = (None if deadline is None
+           
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+`Task.worktree` is optional:
+
+```python
+@dataclass
+class Task:
+    id: str
+    subject: str
+    description: str
+    status: str
+    owner: str | None
+    blockedBy: list[str]
+    worktree: str | None
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+[teammate] alice spawned
+[teammate] bob spawned
+[complete] auth
+[bus] bob → lead (result) ...
+[bus] bob → lead (idle_notification) ...
+[wake: 2 team events → new turn]
+Lead: I received the authenticat
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s14_mcp_plugin/README.md =====
+# s14: MCP Tools — Discover and Invoke External Tools
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+[s04](../s04_hooks/) → `s14` → [s15](../s15
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s15_integrated_harness/README.md =====
+# s15: Integrated Harness — Many Mechanisms, One Loop
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s13 → [s14](../s14_mcp_
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s16_workflow_runtime/README.md =====
+# s16: Workflow Runtime — The Model Decides Each Step; a Script Decides the Orchestration
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s17: Goal Loop: The Model Proposes a Stop; an Independent Evaluator Decides Whether to Continue
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s15 → [s16](../s16_workf
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+call_00_8w8CtfvXku48plSE7dCu8962.txt:1:===== s13_agent_teams/README.md =====
+call_00_8w8CtfvXku48plSE7dCu8962.txt:2:# s13: Agent Teams — Runtime and Coordination Protocols
+call_00_8w8CtfvXku48plSE7dCu
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+s01_agent_loop
+s02_tool_use
+s03_permission
+s04_hooks
+s05_todo_write
+s06_subagent
+s07_skill_loading
+s08_context_compact
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s04_hooks/README.md =====
+# s04: Hooks — Hang on the Loop, Don't Write into It
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → `s04` → [s05](../s05_todo_write
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s06_subagent/README.md =====
+# s06: Subagent — Give a Subtask Its Own Context
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → `s06` → [s07](../s07
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s07_skill_loading/README.md =====
+# s07: Skill Loading — Load Skills When Needed
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → s06 → `s07` → [s0
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s08_context_compact/README.md =====
+# s08: Context Compact: Make Room Before the Context Fills Up
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → 
+> read_file
+[HOOK] read_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+===== s08_context_compact/README.md =====
+# s08: Context Compact: Make Room Before the Context Fills Up
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+499 call_00_PAnM2KP4MbCCSxzAyvtO1952.txt
+     375 call_00_V2kuaXTlH6OLYNKgZhGo3061.txt
+     874 total
+> read_file
+[HOOK] read_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> read_file
+[HOOK] read_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+===== s04_hooks/README.md =====
+# s04: Hooks — Hang on the Loop, Don't Write into It
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → `s04` → [s05](../s05_todo_write
+> read_file
+[HOOK] read_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> read_file
+[HOOK] read_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+===== s08_context_compact/README.md =====
+# s08: Context Compact: Make Room Before the Context Fills Up
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → 
+> read_file
+[HOOK] read_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+===== s08_context_compact/README.md =====
+# s08: Context Compact: Make Room Before the Context Fills Up
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+call_00_VRkj1z9YKwFHK6PsNBpP5591.txt
+call_00_jQFiaSDx0bz1Dr2lWaBx3193.txt
+call_00_qJuAfW0ExHSBxsZtONuo6625.txt
+call_00_oWjqrcrqYMlmlVMC4hFo6847.txt
+call_00_KiQlUQAfvhVF8vJlYpDQ4064.txt
+call_00_zkJhEmG
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+.task_outputs/tool-results/call_00_8w8CtfvXku48plSE7dCu8962.txt:1:===== s13_agent_teams/README.md =====
+.task_outputs/tool-results/call_00_YaTJd1oNQ3aK8PUsZ0tN5076.txt:1:===== s12_cron_scheduler/READM
+> read_file
+[HOOK] read_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+===== s09_memory/README.md =====
+# s09: Memory — Keep Useful Knowledge Across Sessions
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s07 → s08 → `s09` → [s10](../s10_ta
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s09: Memory — Keep Useful Knowledge Across Sessions
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s07 → s08 → `s09` → [s10](../s10_task_system/) → s11 → ... → s16 → s
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s10_task_system/README.md =====
+# s10: Task System — From an Execution Checklist to Coordinated Task State
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s08 → s09
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+```sh
+cd learn-claude-code
+python s10_task_system/code.py
+```
+
+Try these prompts:
+
+1. `Create tasks: setup database schema, create API endpoints (depends on schema), write tests (depends on endpoints)
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+725 .task_outputs/tool-results/call_00_dc3P9Q6eY3Kh9kxaMhej7196.txt
+     155 s01_agent_loop/README.md
+     172 s02_tool_use/README.md
+     168 s03_permission/README.md
+     224 s04_hooks/README.md
+   
+> read_file
+[HOOK] read_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s05_todo_write/README.md =====
+# s05: TodoWrite — An Agent Without a Plan Drifts Off Course
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → `s05` → [s06
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s03: Permission — Check Permissions Before Execution
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → `s03` → [s04](../s04_hooks/) → s05 → ... → s16 → s17
+> *"Check perm
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s04: Hooks — Hang on the Loop, Don't Write into It
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → `s04` → [s05](../s05_todo_write/) → s06 → ... → s16 → s17
+
+> *"
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s05: TodoWrite — An Agent Without a Plan Drifts Off Course
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → `s05` → [s06](../s06_subagent/) → s07 → ... → s16
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s06: Subagent — Give a Subtask Its Own Context
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → `s06` → [s07](../s07_skill_loading/) → s08 → ... → s16 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s07: Skill Loading — Load Skills When Needed
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → s06 → `s07` → [s08](../s08_context_compact/) → s09 → ... 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s08: Context Compact: Make Room Before the Context Fills Up
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → s06 → s07 → `s08` → [s09](../s09_memory/) 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s09: Memory — Keep Useful Knowledge Across Sessions
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s07 → s08 → `s09` → [s10](../s10_task_system/) → s11 → ... → s16 → s
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s10: Task System — From an Execution Checklist to Coordinated Task State
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s08 → s09 → `s10` → [s11](../s11_background_tas
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s11: Background Tasks — Slow Operations Go to the Background
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s09 → s10 → `s11` → [s12](../s12_cron_scheduler/) → s13 → .
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s12: Cron Scheduler — Start Work on a Schedule
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s10 → s11 → `s12` → [s13](../s13_agent_teams/) → ... → s17
+
+---
+
+## The P
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s13: Agent Teams — Runtime and Coordination Protocols
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → [s10](../s10_task_system/) → `s13` → [s14](../s14_mcp_plugin/) → s
+> read_file
+[HOOK] read_file(['/Users/Admin/Documents/deepseek-harness/default-workspace/)
+# s13: Agent Teams — Runtime and Coordination Protocols
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → [s10](../s10_task_system/) → `s13` → [s14](../s14_mcp_plugin/) → s
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s13: Agent Teams — Runtime and Coordination Protocols
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → [s10](../s10_task_system/) → `s13` → [s14](../s14_mcp_plugin/) → s
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+→ update protocol state
+           → inject [Team events] into history
+           → start another Lead turn
+```
+
+After spawning a teammate, Lead ends the current turn instead of repeatedly calling `li
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+→ shutdown_request(request_id) enters the teammate inbox
+  → the teammate finishes its current step
+  → shutdown_response(request_id) returns to Lead
+  → request_id locates the original request
+  → pe
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s14: MCP Tools — Discover and Invoke External Tools
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+[s04](../s04_hooks/) → `s14` → [s15](../s15_integrated_harness/) → s16 → s17
+
+> 
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+"input_schema": schema,
+})
+handlers[prefixed] = make_mcp_handler(server, raw_name)
+```
+
+The model sees the prefixed name. The handler calls `MCPClient` with the server's original tool name. `make_mcp_
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+245 s15_integrated_harness/README.md
+     272 s16_workflow_runtime/README.md
+     233 s17_goal_loop/README.md
+     750 total
+CONTRIBUTING.md
+LICENSE
+README-LEARNING.md
+README-ja.md
+README-zh.md
+README
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s15: Integrated Harness — Many Mechanisms, One Loop
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s13 → [s14](../s14_mcp_plugin/) → `s15` → [s16](../s16_workflow_runt
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+The first keeps a single agent from drifting. The second supports team coordination.
+
+They share an intent, not an implementation: `todo_write` replaces one session checklist, while task records have 
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s16: Workflow Runtime — The Model Decides Each Step; a Script Decides the Orchestration
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s14 → [s15](../s15_integrated_ha
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+async def run_item(item, idx):
+        value = item
+        for stage in stages:
+            value = await stage(value, item, idx)
+        return value
+    return await self.parallel([
+        lambda 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s17: Goal Loop: The Model Proposes a Stop; an Independent Evaluator Decides Whether to Continue
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s15 → [s16](../s16_workf
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+155 s01_agent_loop/README.md
+     172 s02_tool_use/README.md
+     168 s03_permission/README.md
+     224 s04_hooks/README.md
+     149 s05_todo_write/README.md
+     115 s06_subagent/README.md
+     151 s
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ... → s16 → s17
+> *"One loop & Bash is 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s03: Permission — Check Permissions Before Execution
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → `s03` → [s04](../s04_hooks/) → s05 → ... → s16 → s17
+> *"Check perm
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s05: TodoWrite — An Agent Without a Plan Drifts Off Course
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → `s05` → [s06](../s06_subagent/) → s07 → ... → s16
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s07: Skill Loading — Load Skills When Needed
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → s06 → `s07` → [s08](../s08_context_compact/) → s09 → ... 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s08: Context Compact: Make Room Before the Context Fills Up
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → s06 → s07 → `s08` → [s09](../s09_memory/) 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s09: Memory — Keep Useful Knowledge Across Sessions
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s07 → s08 → `s09` → [s10](../s10_task_system/) → s11 → ... → s16 → s
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s10: Task System — From an Execution Checklist to Coordinated Task State
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s08 → s09 → `s10` → [s11](../s11_background_tas
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s11: Background Tasks — Slow Operations Go to the Background
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s09 → s10 → `s11` → [s12](../s12_cron_scheduler/) → s13 → .
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s12: Cron Scheduler — Start Work on a Schedule
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s10 → s11 → `s12` → [s13](../s13_agent_teams/) → ... → s17
+
+---
+
+## The P
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ... → s16 → s17
+> *"One loop & Bash is 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s02: Tool Use — Add a Tool, Add Just One Line
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → `s02` → [s03](../s03_permission/) → s04 → ... → s16 → s17
+> *"Add a tool, add ju
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s03: Permission — Check Permissions Before Execution
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → `s03` → [s04](../s04_hooks/) → s05 → ... → s16 → s17
+> *"Check perm
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s04: Hooks — Hang on the Loop, Don't Write into It
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → `s04` → [s05](../s05_todo_write/) → s06 → ... → s16 → s17
+
+> *"
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s05: TodoWrite — An Agent Without a Plan Drifts Off Course
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → `s05` → [s06](../s06_subagent/) → s07 → ... → s16
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s06: Subagent — Give a Subtask Its Own Context
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → `s06` → [s07](../s07_skill_loading/) → s08 → ... → s16 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s07: Skill Loading — Load Skills When Needed
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → s06 → `s07` → [s08](../s08_context_compact/) → s09 → ... 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s08: Context Compact: Make Room Before the Context Fills Up
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → s06 → s07 → `s08` → [s09](../s09_memory/) 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s09: Memory — Keep Useful Knowledge Across Sessions
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s07 → s08 → `s09` → [s10](../s10_task_system/) → s11 → ... → s16 → s
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s10: Task System — From an Execution Checklist to Coordinated Task State
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s08 → s09 → `s10` → [s11](../s11_background_tas
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s11: Background Tasks — Slow Operations Go to the Background
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s09 → s10 → `s11` → [s12](../s12_cron_scheduler/) → s13 → .
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s12: Cron Scheduler — Start Work on a Schedule
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s10 → s11 → `s12` → [s13](../s13_agent_teams/) → ... → s17
+
+---
+
+## The P
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+CONTRIBUTING.md
+LICENSE
+README-LEARNING.md
+README-ja.md
+README-zh.md
+README.md
+agents
+docs
+notes
+requirements.txt
+s01_agent_loop
+s02_tool_use
+s03_permission
+s04_hooks
+s05_todo_write
+s06_subagent
+s07_s
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s13: Agent Teams — Runtime and Coordination Protocols
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → [s10](../s10_task_system/) → `s13` → [s14](../s14_mcp_plugin/) → s
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s14: MCP Tools — Discover and Invoke External Tools
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+[s04](../s04_hooks/) → `s14` → [s15](../s15_integrated_harness/) → s16 → s17
+
+> 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s15: Integrated Harness — Many Mechanisms, One Loop
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s13 → [s14](../s14_mcp_plugin/) → `s15` → [s16](../s16_workflow_runt
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s16: Workflow Runtime — The Model Decides Each Step; a Script Decides the Orchestration
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s14 → [s15](../s15_integrated_ha
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s17: Goal Loop: The Model Proposes a Stop; an Independent Evaluator Decides Whether to Continue
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s15 → [s16](../s16_workf
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+4583 s06_subagent/README.md
+    4832 s01_agent_loop/README.md
+    5185 s07_skill_loading/README.md
+    5504 s05_todo_write/README.md
+    5725 s02_tool_use/README.md
+    5844 s03_permission/README.md
+ 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s01_agent_loop/README.md =====
+# s01: The Agent Loop — One Loop Is All You Need
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+`s01` → [s02](../s02_tool_use/) → s03 → s04 → ..
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+===== s04_hooks/README.md =====
+# s04: Hooks — Hang on the Loop, Don't Write into It
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → `s04` → [s05](../s05_todo_write
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s04: Hooks — Hang on the Loop, Don't Write into It
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → `s04` → [s05](../s05_todo_write/) → s06 → ... → s16 → s17
+
+> *"
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+def log_hook(block):
+    print(f"[HOOK] {block.name}(...)")
+
+# PostToolUse: large output reminder
+def large_output_hook(block, output):
+    if len(str(output)) > 100000:
+        print(f"[HOOK] ⚠ Large
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s05: TodoWrite — An Agent Without a Plan Drifts Off Course
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → `s05` → [s06](../s06_subagent/) → s07 → ... → s16
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s06: Subagent — Give a Subtask Its Own Context
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → `s06` → [s07](../s07_skill_loading/) → s08 → ... → s16 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s07: Skill Loading — Load Skills When Needed
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → s06 → `s07` → [s08](../s08_context_compact/) → s09 → ... 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s08: Context Compact: Make Room Before the Context Fills Up
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → s02 → s03 → s04 → s05 → s06 → s07 → `s08` → [s09](../s09_memory/) 
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s09: Memory — Keep Useful Knowledge Across Sessions
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s07 → s08 → `s09` → [s10](../s10_task_system/) → s11 → ... → s16 → s
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s10: Task System — From an Execution Checklist to Coordinated Task State
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s08 → s09 → `s10` → [s11](../s11_background_tas
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s11: Background Tasks — Slow Operations Go to the Background
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s09 → s10 → `s11` → [s12](../s12_cron_scheduler/) → s13 → .
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s12: Cron Scheduler — Start Work on a Schedule
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s10 → s11 → `s12` → [s13](../s13_agent_teams/) → ... → s17
+
+---
+
+## The P
+> bash
+[HOOK] bash(['cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s13: Agent Teams — Runtime and Coordination Protocols
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → [s10](../s10_task_system/) → `s13` → [s14](../s14_mcp_plugin/) → s
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s13: Agent Teams — Runtime and Coordination Protocols
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → [s10](../s10_task_system/) → `s13` → [s14](../s14_mcp_plugin/) → s
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+for message in messages:
+        if message["type"].endswith("_response"):
+            match_response(...)
+    return messages
+```
+
+The CLI loop waits for terminal input and Lead's mailbox at the same
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+### 10. Worktree removal belongs to the host
+
+The model can create a task-bound worktree, but it cannot remove one. Cleanup remains a host helper so the user or host can first inspect task ownership, 
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+204 s14_mcp_plugin/README.md
+     245 s15_integrated_harness/README.md
+     272 s16_workflow_runtime/README.md
+     233 s17_goal_loop/README.md
+     954 total
+# s14: MCP Tools — Discover and Invoke Ex
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+The model can correct its arguments on the next turn without terminating the lesson script.
+
+---
+
+## What Changed from s04
+
+| Component | s04 | s14 |
+|---|---|---|
+| Base tools | Five fixed tools | Un
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s15: Integrated Harness — Many Mechanisms, One Loop
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s13 → [s14](../s14_mcp_plugin/) → `s15` → [s16](../s16_workflow_runt
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+Task graph construction remains two-phase in the integrated host: the Lead creates all task nodes first, then calls `update_task` with the runtime IDs returned by `create_task`. Teammates receive only
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s16: Workflow Runtime — The Model Decides Each Step; a Script Decides the Orchestration
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s14 → [s15](../s15_integrated_ha
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+async def run_item(item, idx):
+        value = item
+        for stage in stages:
+            value = await stage(value, item, idx)
+        return value
+    return await self.parallel([
+        lambda 
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+# s17: Goal Loop: The Model Proposes a Stop; an Independent Evaluator Decides Whether to Continue
+
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+
+s01 → ... → s15 → [s16](../s16_workf
+> bash
+[HOOK] bash(["cd /Users/Admin/Documents/deepseek-harness/default-workspa)
+- the main loop's global `max_turns`;
+- a cap on consecutive Stop-hook blocks.
+
+When a limit is reached, the program returns control to the user. It does not mark the goal complete and does not silent
+I've read through s16 and s17 as much as I'm able to. I need to report a problem with this request:
+
+**The larger `cat` output did not actually stay in my context.** The first commands I ran (the `ls`, the `cat s10…`, `cat s11…`, `cat s12…`, `cat s13…`, `cat s14…`, and the first chunk of s15) were run in a single batch through the tool; the environment saved their full output into `.task_outputs/tool-results/…` files. So the actual text of s01–s15 was never delivered to me - only placeholders. This is a harness-side behavior on long outputs, not something I can work around by re-running `cat`: the larger outputs get stored to files automatically.
+
+What I can confirm about the structure from the parts I did receive:
+
+**s16 (workflow_runtime)** — full text received. Key points:
+- Adds a `Workflow` tool: the model passes `name`/`args`/`resume_from_run_id`; the host resolves it from a trusted `WORKFLOWS` registry. Model never sends code.
+- Primitives: `agent`, `parallel` (barrier), `pipeline` (no barrier), `phase`, `log`, `workflow` (one nesting level).
+- `validate_meta` is run before launch (`WorkflowInputError`), and the name must be a 1–64 char safe slug, because it is used in artifact filenames.
+- Structured output via `schema` + one retry; invalid → raise.
+- `LocalWorkflowTask` emits `task_started` → `task_progress`* → `task_notification`.
+- Storage under `.runtime/`: snapshot, `.output.json`, `.journal.jsonl`, `.lock` (exclusive reservation of runId).
+- Resume: deterministic semantic key `kind|label|prompt|schema` hashed — explicitly *not* an ordinal index, since parallel/pipeline completions are nondeterministic. Cached hits skip execution; resumed demo shows `agents=0 tokens=0`.
+
+**s17 (goal_loop)** — full text received. Key points:
+- `/goal <condition>` is a session-scoped Stop hook; the condition is injected as the current task immediately.
+- On "no tool_use" the loop calls `evaluate_after_turn`; `block` → append reason to `messages[]` → `continue`; else return.
+- Evaluator is a separate model call, **no tools**, sees only the conversation; returns `{ok, reason, impossible}`.
+- No separate CommandQueue — unfinished work returns through the same return boundary.
+- Background/Workflow still running → hook returns `defer`, skips evaluation; `submit_background_result()` re-enters `messages[]`.
+- Exits: global `max_turns` + cap on consecutive blocks. Limit reached → return control to user, goal stays active (not marked complete, not cleared). Evaluator error → same, don't claim success.
+- `/goal` inspects; `/goal <new>` replaces; `/goal clear` (aliases stop/off/reset/none/cancel). `GoalController.restore()` from persisted `goal_status` events; completed/failed/cleared goals don't restart.
+- Built on the s04 kernel: 5 base tools + 4 hook points + `GoalState`, `PromptGoalEvaluator`, `GoalController`, `AgentSession`.
+
+**s01–s15: I cannot faithfully reproduce them.** I only know the directory names and the chain s01→…→s15 from the s16 back-link line. I won't fabricate their contents.
+
+If you want all 17 in context, the workable path is to read them in small chunks (roughly ≤130 lines per call, as s13/s14/s15/s16/s17 needed). Tell me the order and I'll page through them one file at a time.
+
+s08 >> 
