@@ -108,3 +108,58 @@ Use a subtask to find what testing framework this project uses
 ## 9. 一句话
 
 > subagent 不是 loop 的新阶段，而是 **一个“内部会跑 loop 的工具”**；父 loop 不变，工具表 +1。
+
+---
+
+## 10. 进程 / 线程 / 函数调用：subagent 到底怎么跑
+
+### 结论
+
+- 同一个 Python 进程；
+- **同一个线程**；
+- **同步函数调用**：父 Agent 调 `run_subagent()` 后会**阻塞等待**，直到子 Agent 返回；
+- 不是并行，不是两个线程，也不是两个进程。
+
+### 调用栈
+
+```text
+主线程
+  agent_loop(A)                  ← 父 Agent 的 loop
+    LLM(A)
+    tool_use(task, prompt)
+    run_subagent(prompt)         ← 普通函数调用，进入子 Agent
+        agent_loop(B)            ← 子 Agent 的 loop（嵌套）
+          LLM(B)
+          tool_use(bash/read/...)
+          execute
+          ...
+        return final_text        ← 子 Agent 结束
+    tool_result = final_text
+    LLM(A) 继续
+```
+
+- 只有一个“执行流”；
+- 父 Agent 在 `run_subagent` 这一行**暂停**，子 Agent 在栈顶跑；
+- 子 Agent 返回后，父 Agent 从下一行继续。
+
+### agent 不是线程
+
+- agent = 一个 **loop + 自己的 messages 状态**；
+- 它跑在某个线程上，但本身不是线程；
+- 所以一个线程里可以有嵌套的多个 agent（通过函数调用栈），但它们**不是同时跑**；
+- `messages=A` 和 `messages=B` 是不同栈帧里的局部变量，所以“上下文隔离”是**逻辑隔离**，不是内存/进程隔离。
+
+### 一个线程只能同时跑一个 agent 吗？
+
+是的，对 s06 这种同步代码：**同一时刻只有一个 agent 在推进**。  
+父 Agent 调子 Agent 时，父暂停；子返回后父继续。不是“两个人同时干活”。
+
+### 想并行怎么办？
+
+- 线程/进程/async：每个 agent 一个执行流；
+- 但共享 `WORKDIR` 会带来写冲突；
+- s13 Agent Teams 才处理“多 agent 并行 + 任务认领 + worktree 隔离”。
+
+### 一句话
+
+> **subagent 是一次普通的同步函数调用；函数内部有一个 loop。父 Agent 在调用处阻塞，所以同一线程同一时刻只有一个 agent 在跑。**
